@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sandy — Personal Site</title>
+  <style>
+    * { box-sizing: border-box; }
+    body{
+      font-family: Arial, sans-serif;
+      margin: 0;
+      color: #fff;
+      /* background color + school logo */
+      background-color: #001e4a;
+      background-image: url('Bipsu_new.png'); /* <-- put your logo here */
+      background-repeat: no-repeat;
+      background-position: center 60px; /* adjust vertical placement */
+      background-size: 200px auto; /* <-- change this to resize the logo */
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    /* container keeps content readable over the background */
+    .container{
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background: rgba(0,0,0,0.25);
+      margin-top: 130px; /* ensures content sits below the logo */
+      border-radius: 12px;
+    }
+
+    header { margin-bottom: 12px; }
+    nav a { color: #fff; text-decoration: none; margin: 0 8px; font-weight: 600; }
+    nav a:hover { color: #ffd54a; }
+
+    .welcome { color: #56f921; font-size: 28px; margin: 6px 0; }
+    .top span { color: yellow; }
+
+    .profile-img{
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .info {
+      border: 2px solid red;
+      padding: 20px;
+      margin: 10px 0;
+      color: #fff;
+      background: rgba(255,255,255,0.03);
+      text-align: left;
+    }
+    .info b { color: red; font-size: 16px; }
+
+    .skills ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .skills li {
+      background: #083066;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      background: #56f921;
+      color: #000;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer { margin-top: 20px; font-size: 13px; color: #ddd; }
+
+    @media (max-width: 480px) {
+      body { background-position: center 30px; background-size: 150px auto; }
+      .container { margin-top: 90px; padding: 14px; }
+      .profile-img { width: 130px; height: 130px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <nav>
+        <a href="#about">About</a> |
+        <a href="#gallery">Gallery</a> |
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <h1 class="welcome">Welcome To My Website</h1>
+      <h3 class="top">I am <span>"SANDY MEI M. MAHINAY"</span></h3>
+    </header>
+
+    <!-- profile image -->
+    <img src="d.jpeg" alt="Sandy profile" class="profile-img">
+
+    <main>
+      <section id="about">
+        <h2>About myself</h2>
+        <p>
+          Hello, My name is Sandy, student of Bachelor of Arts in Economics. To be honest, I never saw myself surrounded by equations and graphs, but I find it fascinating how economics explains everything from global trade wars to coffee prices.
+        </p>
+
+        <div class="info">
+          <h3>PERSONAL INFO</h3>
+          <b>Name:</b> Sandy Mei M. Mahinay<br>
+          <b>Email:</b> sandymahinay18@gmail.com<br><br>
+          <b>Phone:</b> 09518519077 <br>
+          <b>Date of Birth:</b> October 1, 2005 <br><br>
+         
+          <b>College:</b> Biliran Province State University
+        </div>
+      </section>
+
+      <section class="skills" aria-label="skills">
+        <h2>My Skills</h2>
+        <ul>
+          <li>Good Communication</li>
+          <li>Time Management</li>
+         
+        </ul>
+      </section>
+
+      <section id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery">
+          <img src="b.jpeg" alt="Gallery 1">
+          <img src="c.jpeg" alt="Gallery 2">
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact Me</h2>
+        <!-- demo form: no backend. Replace action with a real endpoint to send messages -->
+        <form action="#" method="post" onsubmit="alert('Form submitted (demo only)'); return false;">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Your message" required></textarea>
+
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 Sandy Mei M. Mahinay. All rights reserved.</p>
+      <p>
+        <a href="https://www.facebook.com/share/1B6pc578Zj/" target="_blank" style="color:#ffd54a">Facebook</a> |
+        <a href="https://www.instagram.com/symartija_/" target="_blank" style="color:#ffd54a">Instagram</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
